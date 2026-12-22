@@ -1,0 +1,56 @@
+*{box-sizing:border-box} :root{--gold:#e8c98b;--cream:#f6eddf;--night:#071426}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--night);color:var(--cream);font-family:"DM Sans",sans-serif}
+.scene{position:relative;width:100%;height:100%;min-height:620px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,#193657 0%,#0b2039 43%,#050d1a 100%)}
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.grain{position:fixed;inset:-50%;z-index:10;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
+.moon{position:absolute;right:15%;top:12%;width:105px;height:105px;border-radius:50%;background:#f8edce;box-shadow:0 0 35px 12px #f4dfb055,0 0 110px 35px #d8e8ff20;opacity:.92}
+.aurora{position:absolute;top:3%;width:70%;height:42%;filter:blur(45px);opacity:.12;border-radius:50%;transform:rotate(-15deg);pointer-events:none}
+.aurora-one{left:-15%;background:#65d6bd}.aurora-two{right:-20%;top:15%;background:#8a83e8;opacity:.1}
+.mountains{position:absolute;bottom:13%;left:-5%;width:110%;height:34%;background:#0b1a2b;clip-path:polygon(0 78%,12% 43%,21% 68%,34% 18%,47% 66%,59% 35%,73% 75%,85% 29%,100% 73%,100% 100%,0 100%)}
+.mountains-front{bottom:7%;height:25%;background:#10283a;opacity:.92;clip-path:polygon(0 55%,15% 28%,29% 63%,45% 20%,58% 58%,73% 24%,88% 65%,100% 35%,100% 100%,0 100%)}
+.snow-ground{position:absolute;bottom:-13%;left:-10%;width:120%;height:28%;border-radius:50% 50% 0 0;background:linear-gradient(180deg,#d9e6e8 0%,#9fb9c7 100%);box-shadow:0 -15px 55px #b9d6e655}
+.intro{position:absolute;top:20%;left:50%;width:min(720px,90%);transform:translateX(-50%);text-align:center;transition:opacity 1s,transform 1s}
+.eyebrow{font-size:10px;letter-spacing:.32em;color:var(--gold);font-weight:600}
+h1,h2{font-family:"Cormorant Garamond",serif;font-weight:500;line-height:.96;letter-spacing:-.035em}
+h1{font-size:clamp(48px,7.2vw,92px);margin:26px 0 18px;text-shadow:0 5px 35px #0005}
+h1 em,h2 em{color:var(--gold);font-weight:400}
+.intro-copy{font-size:13px;letter-spacing:.08em;color:#d1dce5;margin:0 0 34px}
+.gold-button{border:1px solid #e8c98b99;color:#f8e7c7;background:#c59a5a18;border-radius:40px;padding:15px 25px;font:500 11px "DM Sans";letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:.3s}
+.gold-button:hover{background:#c59a5a35;box-shadow:0 0 35px #e8c98b35;transform:translateY(-2px)}
+.gold-button span{margin-left:12px;color:var(--gold)}
+.flight{position:absolute;left:-35%;top:28%;font-size:38px;opacity:0;z-index:3;pointer-events:none}
+.flight.go{animation:flight 5s cubic-bezier(.2,.7,.2,1) forwards}
+.sleigh{position:relative;white-space:nowrap;filter:drop-shadow(0 0 15px #f4d9a8)}
+.reindeer{font-size:32px;display:inline-block;transform:scaleX(-1);margin-right:-9px}.second{margin-right:-12px;transform:scaleX(-1) scale(.85)}
+.sleigh-body{font-size:43px}.santa{font-size:30px;margin-left:-20px}.sparkle{color:var(--gold);font-size:30px}
+.streak{position:absolute;right:65%;top:50%;width:260px;height:2px;background:linear-gradient(90deg,transparent,#f5dfb8aa);filter:blur(2px)}
+@keyframes flight{0%{opacity:0;transform:translate(0,0) scale(.7)}10%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(150vw,-20vh) scale(1.1)}}
+.gift-wrap{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%) scale(.4);opacity:0;pointer-events:none;text-align:center;transition:1s}
+.gift-wrap.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+.gift{position:relative;width:112px;height:100px;border:0;background:none;cursor:pointer;filter:drop-shadow(0 15px 25px #07142666);animation:bob 2.4s ease-in-out infinite}
+.gift-box{position:absolute;bottom:0;left:8px;width:96px;height:70px;background:linear-gradient(120deg,#9b263b,#681a2b);border:1px solid #e8c98b;box-shadow:inset 0 0 18px #e8c98b25}
+.gift-lid{position:absolute;z-index:2;top:18px;left:2px;width:108px;height:20px;background:linear-gradient(90deg,#c34c54,#8e2636);border:1px solid #f1d59b;transform-origin:left;transition:transform .8s}
+.gift-ribbon{position:absolute;z-index:3;top:18px;left:51px;width:14px;height:82px;background:#e8c98b}
+.gift-bow{position:absolute;z-index:4;top:0;left:43px;color:#f3dba7;font-size:26px}
+.gift.open .gift-lid{transform:translate(-18px,-38px) rotate(-28deg)}
+.gift.open .gift-box{animation:glow .8s ease-in-out infinite alternate}
+.gift-hint{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#e9d9bd;margin-top:12px}
+@keyframes bob{50%{transform:translateY(-9px)}}@keyframes glow{to{box-shadow:0 0 45px #f6dca7}}
+.letter{position:absolute;inset:0;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity 1.2s;background:linear-gradient(180deg,#07142666,#071426b8)}
+.letter.show{opacity:1;pointer-events:auto}
+.letter-inner{width:min(570px,88%);max-height:88vh;overflow:auto;text-align:center;padding:28px 25px;transform:translateY(20px);transition:transform 1s}
+.letter.show .letter-inner{transform:translateY(0)}
+.letter h2{font-size:clamp(48px,6vw,72px);margin:18px 0}
+.star-divider{color:var(--gold);letter-spacing:.3em;font-size:12px;margin:24px}
+.letter-copy,.secret p{font-family:"Cormorant Garamond",serif;font-size:clamp(19px,2.4vw,23px);line-height:1.45;color:#e6e0d7;max-width:480px;margin:0 auto 25px}
+.text-button,.replay-button{display:block;margin:20px auto;background:none;border:0;color:var(--gold);font:500 11px "DM Sans";letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.text-button span{margin-left:8px}
+.secret{max-height:0;overflow:hidden;opacity:0;transition:max-height 1s,opacity 1s}
+.secret.reveal{max-height:260px;opacity:1}
+.secret p{font-size:19px;color:#d8d5d0}
+.signature{display:block;color:#d6bc8e;font:italic 16px "Cormorant Garamond";margin-top:14px}
+.replay-button{font-size:9px;color:#aab9c7;margin-top:30px}
+.sound-control{position:absolute;top:26px;right:30px;z-index:5}
+.sound-control button{background:#ffffff0b;border:1px solid #ffffff25;border-radius:30px;color:#e8d7b8;padding:9px 14px;font:10px "DM Sans";letter-spacing:.1em;cursor:pointer}
+.footer-note{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:8px;letter-spacing:.28em;color:#dce6ec88;white-space:nowrap}.footer-note span{color:var(--gold);margin:0 8px}
+@media(max-width:600px){.scene{min-height:560px}.moon{width:70px;height:70px;right:12%;top:12%}.intro{top:25%}.intro-copy{font-size:11px}.mountains{bottom:16%}.snow-ground{height:22%}.letter-inner{padding:20px 10px}.sound-control{top:16px;right:14px}.gift-wrap{top:58%}.footer-note{bottom:14px}}

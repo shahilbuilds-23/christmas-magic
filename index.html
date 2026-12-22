@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071426">
+  <title>A Little Christmas Magic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <div class="grain"></div>
+  <main id="scene" class="scene">
+    <canvas id="sky"></canvas>
+    <div class="moon"></div>
+    <div class="aurora aurora-one"></div><div class="aurora aurora-two"></div>
+    <div class="mountains mountains-back"></div><div class="mountains mountains-front"></div>
+    <div class="snow-ground"></div>
+    <div class="intro" id="intro">
+      <p class="eyebrow">A WINTER NIGHT • A LITTLE WONDER</p>
+      <h1>Somewhere,<br><em>magic is on its way.</em></h1>
+      <p class="intro-copy">On the quietest night of the year, look up.</p>
+      <button class="gold-button" id="beginBtn">Begin the journey <span>✦</span></button>
+    </div>
+
+    <div class="flight" id="flight" aria-hidden="true">
+      <div class="streak"></div>
+      <div class="sleigh">
+        <span class="reindeer">🦌</span><span class="reindeer second">🦌</span>
+        <span class="sleigh-body">🛷</span><span class="santa">🎅</span>
+        <span class="sparkle">✧</span>
+      </div>
+    </div>
+
+    <div class="gift-wrap" id="giftWrap">
+      <button class="gift" id="gift" aria-label="Open your Christmas gift">
+        <span class="gift-lid"></span><span class="gift-box"></span>
+        <span class="gift-ribbon"></span><span class="gift-bow">✦</span>
+      </button>
+      <p class="gift-hint">A little something was left for you</p>
+    </div>
+
+    <section class="letter" id="letter" aria-live="polite">
+      <div class="letter-inner">
+        <p class="eyebrow">A MESSAGE JUST FOR YOU</p>
+        <div class="star-divider">✦　✧　✦</div>
+        <h2>Merry Christmas,<br><em id="recipient">dear friend.</em></h2>
+        <p class="letter-copy" id="mainMessage">May your days be warm, your heart be light, and may the coming year bring you closer to everything you quietly wish for.</p>
+        <button class="text-button" id="secretBtn">There’s one more thing… <span>↓</span></button>
+        <div class="secret" id="secret">
+          <p>Even on the days when life feels ordinary, never forget that your presence can make someone’s world a little brighter. Keep believing in beautiful beginnings. The best chapters may still be ahead.</p>
+          <span class="signature">With warmth & wonder <b>✧</b></span>
+        </div>
+        <button class="replay-button" id="replayBtn">↻ Experience the magic again</button>
+      </div>
+    </section>
+    <div class="sound-control"><button id="soundBtn" aria-label="Toggle music">♫ <span>Sound off</span></button></div>
+    <div class="footer-note">MADE OF WONDER <span>✦</span> DECEMBER 25</div>
+  </main>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
